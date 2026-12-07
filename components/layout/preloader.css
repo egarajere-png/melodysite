@@ -1,5 +1,5 @@
-/* Aurum Entonet entrance invitation — ivory stationery, a burgundy-and-gold seal, and a
-   deep-plum reveal. Scoped under .ae-* so it never touches the rest of the site. */
+/* Aurum Entonet entrance invitation — cotton paper, a burgundy-and-gold seal, and a
+   warm ivory reveal. Scoped under .ae-* so it never touches the rest of the site. */
 
 .ae-preloader {
   --ae-fold-y: 24%;
@@ -21,8 +21,12 @@
   border: 0;
   border-radius: 0;
   padding: 0;
-  /* Hidden behind the envelope until it parts — then it's the stage for the wordmark. */
-  background: var(--aurum-deep);
+  background-color: #f5efe3;
+  background-image:
+    linear-gradient(rgba(245, 239, 227, 0.72), rgba(239, 229, 213, 0.72)),
+    url("/images/brand/cotton-paper.jpg");
+  background-size: cover;
+  background-position: center;
   color: var(--ae-ink);
   cursor: default;
   text-align: center;
@@ -30,10 +34,25 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.ae-route-preloader {
+  background: transparent;
+  cursor: default;
+  pointer-events: auto;
+}
+.ae-route-preloader[data-page-committed="true"] {
+  background-color: #f5efe3;
+  background-image:
+    linear-gradient(rgba(245, 239, 227, 0.72), rgba(239, 229, 213, 0.72)),
+    url("/images/brand/cotton-paper.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
 /* Hidden before paint for returning visitors (see preloaderSkipScript), and the page
    underneath can't scroll while the invitation is up. */
-html[data-ae-skip] .ae-preloader { display: none; }
-html:not([data-ae-skip]):has(.ae-preloader) { overflow: hidden; }
+html[data-ae-skip] .ae-initial-preloader { display: none; }
+html:not([data-ae-skip]):has(.ae-initial-preloader),
+html[data-ae-route-transition] { overflow: hidden; }
 /* Chrome that waits for the invitation, then fades in on its own cue (see Navbar). */
 html:not([data-ae-skip]) [data-intro-hold] { opacity: 0; }
 
@@ -130,6 +149,16 @@ html:not([data-ae-skip]) [data-intro-hold] { opacity: 0; }
   opacity: 0;
   pointer-events: none;
 }
+.ae-prompt-destination {
+  margin-bottom: -5px;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgba(73, 53, 44, 0.58);
+}
 .ae-prompt-script {
   font-family: var(--font-fraunces), Georgia, serif;
   font-style: italic;
@@ -148,11 +177,40 @@ html:not([data-ae-skip]) [data-intro-hold] { opacity: 0; }
   transform-origin: center;
 }
 
+.ae-language-row {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(50px, calc(env(safe-area-inset-bottom) + 28px));
+  display: flex;
+  width: calc(100% - 56px);
+  justify-content: space-between;
+  align-items: center;
+  transform: translateX(-50%);
+  color: rgba(73, 53, 44, 0.62);
+  pointer-events: none;
+}
+.ae-language-label {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.ae-language-separator {
+  color: var(--aurum-gold);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 18px;
+  line-height: 1;
+}
+
 .ae-preloader[data-phase="ready"] .ae-progress { opacity: 0; animation: none; transition: opacity 450ms ease; }
 .ae-preloader[data-phase="ready"] .ae-invitation-prompt { animation: ae-prompt-in 850ms ease-out both; }
 .ae-preloader[data-phase="ready"] .ae-prompt-rule { animation: ae-rule-in 900ms var(--ease-luxury) 350ms both; }
 .ae-preloader[data-phase="ready"] .ae-seal-wrap { animation: ae-seal-breathe 3.2s ease-in-out infinite; }
-
 .ae-brand {
   position: absolute;
   z-index: 1;
@@ -161,16 +219,21 @@ html:not([data-ae-skip]) [data-intro-hold] { opacity: 0; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: "Apple Chancery", "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
   font-size: clamp(56px, 8vw, 114px);
   font-weight: 350;
   font-variation-settings: "opsz" 144;
   line-height: 0.84;
-  color: var(--aurum-ivory);
+  color: var(--aurum-deep);
   pointer-events: none;
   opacity: 0;
 }
-.ae-brand-line { display: block; opacity: 0; }
+.ae-brand-line { display: block; }
+.ae-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.22em);
+}
 .ae-brand-second { font-size: 0.67em; font-style: italic; margin-top: 0.2em; color: var(--aurum-gold); }
 .ae-brand-tagline {
   margin-top: 2.1rem;
@@ -180,20 +243,158 @@ html:not([data-ae-skip]) [data-intro-hold] { opacity: 0; }
   letter-spacing: 0.4em;
   line-height: 1;
   text-transform: uppercase;
-  color: rgba(247, 241, 232, 0.55);
+  color: rgba(73, 53, 44, 0.68);
 }
 
-.ae-preloader[data-phase="opening"] { pointer-events: none; animation: ae-exit 550ms ease-in 2.55s forwards; }
+.ae-initial-preloader[data-phase="opening"] { pointer-events: none; animation: ae-exit 550ms ease-in 2.55s forwards; }
 .ae-preloader[data-phase="opening"] .ae-invitation-prompt { opacity: 0; transition: opacity 200ms ease; }
 .ae-preloader[data-phase="opening"] .ae-progress { opacity: 0; animation: none; }
 /* Without this the base entrance animation would replay as the phase changes. */
-.ae-preloader[data-phase="opening"] .ae-seal-wrap { animation: none; }
-.ae-preloader[data-phase="opening"] .ae-top-panel { animation: ae-slide-up 1.5s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
-.ae-preloader[data-phase="opening"] .ae-bottom-panel { animation: ae-slide-down 1.5s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
-.ae-preloader[data-phase="opening"] .ae-brand { animation: ae-brand-show 0.1s linear 0.7s forwards; }
-.ae-preloader[data-phase="opening"] .ae-brand-first { animation: ae-title-in 0.65s ease-out 0.78s forwards; }
-.ae-preloader[data-phase="opening"] .ae-brand-second { animation: ae-title-in 0.65s ease-out 1.12s forwards; }
-.ae-preloader[data-phase="opening"] .ae-brand-tagline { animation: ae-title-in 0.65s ease-out 1.46s forwards; }
+.ae-initial-preloader[data-phase="opening"] .ae-seal-wrap { animation: none; }
+.ae-initial-preloader[data-phase="opening"] .ae-top-panel { animation: ae-slide-up 1.5s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+.ae-initial-preloader[data-phase="opening"] .ae-bottom-panel { animation: ae-slide-down 1.5s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+.ae-initial-preloader[data-phase="opening"] .ae-brand { animation: ae-brand-show 0.1s linear 0.7s forwards; }
+.ae-initial-preloader[data-phase="opening"] .ae-brand-first .ae-letter {
+  animation: ae-letter-in 650ms ease-out calc(var(--ae-letter-delay) + 780ms) both;
+}
+.ae-initial-preloader[data-phase="opening"] .ae-brand-second .ae-letter {
+  animation: ae-letter-in 650ms ease-out calc(var(--ae-letter-delay) + 1120ms) both;
+}
+.ae-initial-preloader[data-phase="opening"] .ae-brand-tagline { animation: ae-title-in 650ms ease-out 1460ms forwards; }
+
+/* Route transition: gather the paper panels over the old page, hold the seal and
+   destination while the App Router resolves, then lift the same folds away. */
+.ae-route-preloader .ae-top-panel,
+.ae-route-preloader .ae-bottom-panel { transform: translateY(0); }
+.ae-route-preloader[data-phase="closing"] .ae-top-panel {
+  animation: ae-route-close-top 620ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.ae-route-preloader[data-phase="closing"] .ae-bottom-panel {
+  animation: ae-route-close-bottom 620ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.ae-route-preloader[data-phase="closing"] .ae-seal-wrap { animation: ae-seal-in 500ms var(--ease-luxury) both; }
+.ae-brand-route { color: var(--aurum-deep); transform: translateY(-10dvh); }
+.ae-brand-route .ae-brand-second { color: var(--aurum-earth); }
+.ae-brand-route .ae-brand-tagline { color: rgba(73, 53, 44, 0.58); }
+.ae-route-preloader[data-phase="loading"] .ae-brand,
+.ae-route-preloader[data-phase="ready"] .ae-brand {
+  animation: ae-brand-show 180ms linear both;
+}
+.ae-route-preloader[data-phase="loading"] .ae-brand-first .ae-letter,
+.ae-route-preloader[data-phase="ready"] .ae-brand-first .ae-letter {
+  animation: ae-letter-in 420ms ease-out calc(var(--ae-letter-delay) + 100ms) both;
+}
+.ae-route-preloader[data-phase="loading"] .ae-brand-second .ae-letter,
+.ae-route-preloader[data-phase="ready"] .ae-brand-second .ae-letter {
+  animation: ae-letter-in 420ms ease-out calc(var(--ae-letter-delay) + 340ms) both;
+}
+.ae-route-preloader[data-phase="loading"] .ae-brand-tagline,
+.ae-route-preloader[data-phase="ready"] .ae-brand-tagline {
+  animation: ae-title-in 420ms ease-out 620ms both;
+}
+.ae-route-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(92px, 14dvh, 142px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ae-route-preloader[data-phase="loading"] .ae-route-copy,
+.ae-route-preloader[data-phase="ready"] .ae-route-copy {
+  animation: ae-prompt-in 600ms ease-out 300ms both;
+}
+.ae-route-title {
+  color: var(--aurum-deep);
+  font-family: "Apple Chancery", "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1;
+}
+.ae-route-preloader[data-phase="opening"] .ae-route-copy,
+.ae-route-preloader[data-phase="opening"] .ae-language-row {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.ae-route-preloader[data-phase="loading"] .ae-language-english,
+.ae-route-preloader[data-phase="ready"] .ae-language-english {
+  animation: ae-label-in 500ms var(--ease-luxury) 420ms both;
+}
+.ae-route-preloader[data-phase="loading"] .ae-language-separator,
+.ae-route-preloader[data-phase="ready"] .ae-language-separator {
+  animation: ae-label-in 500ms var(--ease-luxury) 620ms both;
+}
+.ae-route-preloader[data-phase="loading"] .ae-language-kiswahili,
+.ae-route-preloader[data-phase="ready"] .ae-language-kiswahili {
+  animation: ae-label-in 500ms var(--ease-luxury) 820ms both;
+}
+.ae-route-preloader[data-phase="opening"] { animation: ae-route-fade 420ms ease 1030ms both; }
+.ae-route-preloader[data-phase="opening"] .ae-top-panel {
+  animation: ae-route-open-top 1120ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.ae-route-preloader[data-phase="opening"] .ae-bottom-panel {
+  animation: ae-route-open-bottom 1120ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.ae-route-preloader[data-phase="opening"] .ae-seal-wrap { animation: ae-seal-in 300ms ease reverse both; }
+
+.ae-status {
+  position: absolute;
+  z-index: 7;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(73, 53, 44, 0.66);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.ae-status-mark {
+  position: relative;
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 1px solid rgba(184, 154, 85, 0.46);
+  border-radius: 50%;
+}
+.ae-status-mark.ae-status-loading { animation: ae-progress-turn 1.3s linear infinite; }
+.ae-status-mark.ae-status-loading::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--aurum-gold);
+}
+.ae-status-mark.ae-status-ready { border-color: var(--aurum-gold); background: var(--aurum-gold); }
+.ae-status-mark.ae-status-ready::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 3px;
+  height: 5px;
+  border: solid var(--aurum-deep);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.ae-status-mark.ae-status-opening { animation: ae-seal-breathe 900ms ease-in-out infinite; }
 
 @keyframes ae-seal-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @keyframes ae-seal-breathe { 50% { transform: translate(-50%, -50%) scale(1.025); } }
@@ -204,7 +405,14 @@ html:not([data-ae-skip]) [data-intro-hold] { opacity: 0; }
 @keyframes ae-slide-down { to { transform: translateY(110dvh); } }
 @keyframes ae-brand-show { to { opacity: 1; } }
 @keyframes ae-title-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ae-letter-in { from { opacity: 0; transform: translateY(0.22em); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ae-label-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes ae-exit { to { opacity: 0; } }
+@keyframes ae-route-close-top { from { transform: translateY(-110dvh); } to { transform: translateY(0); } }
+@keyframes ae-route-close-bottom { from { transform: translateY(110dvh); } to { transform: translateY(0); } }
+@keyframes ae-route-open-top { from { transform: translateY(0); } to { transform: translateY(-110dvh); } }
+@keyframes ae-route-open-bottom { from { transform: translateY(0); } to { transform: translateY(110dvh); } }
+@keyframes ae-route-fade { to { opacity: 0; } }
 
 @media (max-width: 640px) {
   .ae-preloader { --ae-fold-y: 41%; --ae-tip-y: 57%; }
@@ -212,4 +420,24 @@ html:not([data-ae-skip]) [data-intro-hold] { opacity: 0; }
   .ae-progress { inset: -10px; }
   .ae-invitation-prompt { bottom: 16dvh; }
   .ae-brand { font-size: clamp(57px, 17vw, 88px); }
+  .ae-language-row {
+    bottom: max(52px, calc(env(safe-area-inset-bottom) + 28px));
+    width: calc(100% - 40px);
+  }
+  .ae-language-label { font-size: 9px; letter-spacing: 0.1em; }
+  .ae-language-separator { font-size: 15px; }
+  .ae-route-copy { bottom: 17dvh; }
+  .ae-route-title { font-size: clamp(28px, 8vw, 36px); }
+  .ae-status { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-preloader *,
+  .ae-preloader *::before,
+  .ae-preloader *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
